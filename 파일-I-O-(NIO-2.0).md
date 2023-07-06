@@ -20,3 +20,20 @@
 # Path를 이용한 경로 관리
 - Path는 플랫폼 독립적이지 않다.
 - Path 정보가 반드시 해당 위치에 파일 혹은 디렉터리가 있다는 것을 의미하지 않는다.
+- Paths 클래스는 Path처리를 위한 유틸리티 메서드들의 모음
+```
+// 동일
+Paths.get("url")
+FileSystems.getDefault().getPath("url")
+```
+<img width="610" alt="image" src="https://github.com/mugon-jeong/practical-java/assets/68521263/e3c7081a-748e-45af-89fa-97ce1273a3bd">
+<img width="610" alt="image" src="https://github.com/mugon-jeong/practical-java/assets/68521263/2924aaaf-b6d8-4c0e-8df2-8dd35b485e45">
+
+- Path 객체가 절대 경로인지 확인하는 법은 `getRoot`가 `null`인지 확인
+- 상대 경로를 절대 경로로 변환시 `normalize()` 호출 필요
+### `toRealPath`
+- 경로 정보에 심볼릭 링크가 포함되어 있고 파라미터로 true를 전달한다면 링크 정보가 아닌 실제 위치값을 해석해서 결과 경로를 리턴. 만일 파라미터로 true를 사용하지 않으면 심볼릭 링크 값 그대로 사용
+- Path정보가 상대 경로라면 절대 경로로 변환
+- Path 정보가 특수 경로(리던던시)를 포함하고 있다면 이를 일반화 해줌(`normalize()`)
+- 실제 파일이 존재하지 않으면 `NoSuchFileException` 발생
+- `resolve()` 메서드는 CLI의 cd 명령어와 동일
