@@ -72,3 +72,46 @@ FileSystems.getDefault().getPath("url")
 - `PosixFileAttributes` 유닉스/리눅스 계열 운영체제에 특화된 파일 속성 정보
 
 # 파일 생성, 쓰기, 읽기
+## 파일 열기 옵션
+- `StandardOpenOptions`
+
+<img width="610" alt="image" src="https://github.com/mugon-jeong/practical-java/assets/68521263/484c3d39-d629-4647-860a-e0df4b705073">
+<img width="610" alt="image" src="https://github.com/mugon-jeong/practical-java/assets/68521263/555ef307-705d-4094-a1bc-e12297818c80">
+
+- `readAllBytes(Path)` 파일의 모든 데이터를 바이트 배열로 읽어서 리턴, 파일 전체 데이터를 한번에 처리할때 사용
+- `readAllLines(Path, Charset)` 파일의 모든 라인을 한번에 읽어서 리턴
+  - 하나의 라인은 하나의 String 객체로 읽어 들이고, 각각의 String 객체를 List 배열에 추가해서 리턴
+  - 두번째 파라미터로 인코딩할 캐릭터셋을 지정
+- `write(Path, byte[], OpenOption...)` 전달받은 바이트 배열을 파일에 저장
+- `write(Path, Iterable<? extends CharSequence>, OpenOption...)`
+  - List<String> 객체를 파라미터로 전달하면 String을 하나의 라인으로 조합해서 파일에 저장
+
+## 버퍼 입출력 이용
+> 바이트 배열이나 캐릭터 배열을 이용해서 해당 배열의 크기만큼 파일의 데이터를 읽고 쓰는데 사용
+- `newBufferedReader(Path)` Path 경로에 있는 파일을 열어서 읽기 위한 BufferedReader 객체 리턴
+- `newBufferedWriter(Path, OpenOption)` Path 경로에 있느 파일을 열거나 생성해서 저장하기 위한 객체 리턴
+> Path -> Files -> BufferedReader
+
+## 채널과 바이트 버퍼
+- `newByteChannel(Path, OpenOption)` 주어진 경로를 따라 파일을 읽거나 쓸 수 있는 `SeekableByteChannel` 객체 리턴
+
+<img width="611" alt="image" src="https://github.com/mugon-jeong/practical-java/assets/68521263/c772aa85-5981-4faf-807c-b0e4bb154a71">
+
+## 일반 파일과 임시 파일 생성
+- `createTempDirectory(Path, String, FileAttribute<?>)`
+  - 운영체제의 임시 디렉터리 하위에 디렉터리 생성
+  - FileAttribute attrs 파라미터는 생략 가능
+  - String prefix 임시 디렉터리 생성할때 디렉터리 앞에 붙일 이름 (랜덤값은 null)
+- `createTempFile(Path, String, String, FileAttribute<?>)`
+
+# 디렉터리 처리
+## 디렉터리 생성
+- `createDirectory` 특정한 디렉터리 하위에 하나의 디렉터리 생성
+- `createDirectories` 특정한 디렉터리 하위에 여러 단계의 디렉터리를 생성
+### 생성 절차
+1. 생성할 디렉터리의 경로 정보인 Path 객체 생성
+2. Path객체의 경로 정보 중 상위 디렉터리 정보 조회하여 상위 디렉터리 존재 확인
+3. 존재하지 않는다면 `createDirectories` 메서드로 생성
+4. Path 객체 정보 기반으로 `createDirectory` 메서드로 생성
+
+## 디렉터리 목록 조회
