@@ -115,3 +115,38 @@ FileSystems.getDefault().getPath("url")
 4. Path 객체 정보 기반으로 `createDirectory` 메서드로 생성
 
 ## 디렉터리 목록 조회
+- `Files.newDirectoryStream(path)` 통해 `DirectoryStream<Path>` 컬렉션 리턴
+
+## 목록 필터링
+- `Files.newDirectoryStream(path, String glob)`
+- 두번째 파라미터를 통해 필터링 가능
+<img width="612" alt="image" src="https://github.com/mugon-jeong/practical-java/assets/68521263/9a28c795-d325-4e7e-97d0-830a2da0daba">
+- `Files.newDirectoryStream(path, DirectoryStream.Filter<? super Path> filter)`
+
+# 파일트리
+## walkFileTree 메서드 
+<img width="619" alt="image" src="https://github.com/mugon-jeong/practical-java/assets/68521263/194a7f32-9c53-4da4-a095-d0cd042602c1">
+
+- `walk(Path start, FileVisitOption... options)`
+  - 파일 트리에 대한 처리르 할 수 있는 스트림 객체 리턴
+- `walt(Path start, int maxDepth, FileVisitOption... options)`
+  - 처리할 파일 트리의 깊이를 제한
+- `walkFileTree(Path start, FileVisitor<? super Path> visitor)`
+  - 특정 경로를 기준으로 파일 트리 작업 호출
+- `walkFileTree(Path start, Set<FileVisitOption> options, int maxDepth, FileVisitor<? super Path> visitor)`
+  - 방문할 파일 트리에 대한 옵션과 트리의 깊이를 지정
+
+- 파일 트리 작업 제어
+<img width="625" alt="image" src="https://github.com/mugon-jeong/practical-java/assets/68521263/54ddd874-13ee-4805-9700-00487fd83f5f">
+
+# 디렉터리 변경 감지
+## 작업 순서
+1. 파일 시스템의 변경을 모니터링할 `WatchService` 객체 생성
+2. 생성한 `WatchService` 객체에 모니터링하고자 하는 디렉터리 경로를 등록 (여러개의 경로 등록 가능)
+3. 디렉터리를 등록할 때 어떤 변경을 감지할 것인지 명시
+4. 변경된 이벤트를 받을 수 있는 프로그램을 작성
+5. `Watcher` 큐에서 받은 키를 읽고 이 키에 해당하는 파일 명을 확인
+6. 파일 관련 처리를 수행
+
+<img width="611" alt="image" src="https://github.com/mugon-jeong/practical-java/assets/68521263/ad9891c2-d0be-4275-bce2-d8da8e94ce68">
+
