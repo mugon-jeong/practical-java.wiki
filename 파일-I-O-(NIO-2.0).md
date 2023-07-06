@@ -53,7 +53,7 @@ FileSystems.getDefault().getPath("url")
 - `Files.isExecutable` 실행 여부
 - 'Files.isReqularfile` 시스템적으로 특별하게 인식되는 자원 여부
 
-### 파일과 디렉터리 복사
+## 파일과 디렉터리 복사
 > `Files.copy` 메서드를 이용하여 소스 경로와 타깃 경로를 파라미터로 지정하고 옵션을 추가
 - 파일 복사 옵션
   - `ATOMIC_MOVE` 파일을 다른 곳으로 이동할 때 정합성을 보장, 복사시 사용x
@@ -61,6 +61,14 @@ FileSystems.getDefault().getPath("url")
   - `REPLACE_EXISTING` 대상 파일이 존재하면 덮어쓴다.
 - 파일 이동시엔 복사 `copy()` 대신 `move()`를 사용하면 된다.
 
-### 파일과 디렉터리 삭제
+## 파일과 디렉터리 삭제
 - `delete`
 - `deleteIfExists`
+
+## 파일 속성 정보 확인
+- `Files.readAttributes`
+- 두번째 파라미터로 `BasicFileAttributes`를 상속받아 구현한 클래스를 요구
+- `DosFileAttributes` 마이크로소프트 운영체제에 특화된 파일 속성 정보
+- `PosixFileAttributes` 유닉스/리눅스 계열 운영체제에 특화된 파일 속성 정보
+
+# 파일 생성, 쓰기, 읽기
